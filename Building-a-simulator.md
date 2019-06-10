@@ -14,7 +14,7 @@ The following steps have to be completed to create a simple graphical simulator:
 9. Build application and link with libraries.
 10. Run the simulator from the terminal.
 
-The _Stonefish_ repository contains examples of simulators in the _Tests_ directory.
+The _stonefish_ repository contains examples of simulators in the _Tests_ directory.
 
 ### Interacting with the external world
 
