@@ -1,6 +1,6 @@
 1. Dependencies
-    * **Bullet Physics library** (version 2.87, from source)
-        1. git clone https://github.com/bulletphysics/bullet3.git -b 2.87
+    * **Bullet Physics library** (version 2.88, from source)
+        1. git clone https://github.com/bulletphysics/bullet3.git -b 2.88
         2. cd bullet3
         3. mkdir build
         4. cd build
