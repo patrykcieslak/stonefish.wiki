@@ -1,0 +1,1 @@
+### How is geometry used in Stonefish?
