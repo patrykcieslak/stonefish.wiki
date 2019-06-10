@@ -1,1 +1,1 @@
-### Main classes
+### Structure of a simulator
