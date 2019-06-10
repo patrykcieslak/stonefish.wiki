@@ -6,3 +6,16 @@ Stonefish is a C++ library which wraps around Bullet Physics library to deliver 
 Stonefish includes advanced hydrodynamics computation based on actual geometry of bodies to better approximate hydrodynamic forces and allow for effects not possible when using symbolic models. The rendering pipeline, developed from the ground up, delivers realistic rendering of atmosphere, ocean and underwater environment. Special focus was put on the latter, where effects of wavelength-dependent light absorption and scattering were considered (other simulators often use only blue fog).
 
 Stonefish can be used to create standalone applications or combined with a ROS package stonefish_ros which implements simulator templates and facilitates easy integration with ROS architecture.
+
+### Credits
+This software was written by Patryk Cieślak. If you find it useful in your research, please cite:
+
+*Patryk Cieślak, "Stonefish: An Advanced Open-Source Simulation Tool Designed for Marine Robotics, With a ROS Interface", In Proceedings of MTS/IEEE OCEANS 2019, June 2019, Marseille, France*
+```
+@inproceedings{stonefish,
+   author = {Cie{\'s}lak, Patryk},
+   booktitle = {Proceedings of MTS/IEEE OCEANS 2019},
+   title = {{Stonefish: An Advanced Open-Source Simulation Tool Designed for Marine Robotics, With a ROS Interface}},
+   month = jun,
+   year = {2019}}
+```
