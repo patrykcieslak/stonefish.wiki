@@ -6,7 +6,7 @@ The following steps have to be completed to create a simple graphical simulator:
 1. Create a new `class MySimulationManager` being a subclass of `class sf::SimulationManager`.
 2. Override method `void BuildScenario()` of the new class, creating the whole simulation scenario inside.
 3. Create a *.cpp file with the `int main(int argc, char **argv)` function.
-4. Include the header files: `#include "MySimulationManager.h` and `#include <Stonefish/GraphicalSimulationApp.h>`.
+4. Include the header files: `#include "MySimulationManager.h"` and `#include <Stonefish/GraphicalSimulationApp.h>`.
 5. Create and fill two structures of types `sf::RenderSettings` and `sf::HelperSettings`.
 6. Create a new object of `class MySimulationManager`.
 7. Create a new object of `class sf::GraphicalSimulationApp`, passing the previous one to the constructor, together with the structures defined before.
