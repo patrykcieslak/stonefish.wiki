@@ -8,8 +8,9 @@ Stonefish includes advanced hydrodynamics computation based on actual geometry o
 Stonefish can be used to create standalone applications or combined with a ROS package stonefish_ros which implements simulator templates and facilitates easy integration with ROS architecture.
 
 ### Credits
-This software was written and is continuously developed by Patryk Cieślak. It uses code developed by others
-If you find it useful in your research, please cite:
+This software was written and is continuously developed by Patryk Cieślak. Small parts of the software based on code developed by other authors are marked clearly as such.
+
+If you find this software useful in your research, please cite:
 
 *Patryk Cieślak, "Stonefish: An Advanced Open-Source Simulation Tool Designed for Marine Robotics, With a ROS Interface", In Proceedings of MTS/IEEE OCEANS 2019, June 2019, Marseille, France*
 ```
@@ -20,3 +21,9 @@ If you find it useful in your research, please cite:
    month = jun,
    year = {2019}}
 ```
+
+### Funding
+This work was part of a project titled ”Force/position control system to enable compliant manipulation from a floating I-AUV”, which received funding from the European Community H2020 Programme, under the Marie Sklodowska-Curie grant agreement no. 750063. The work is continued under a project titled ”EU Marine Robots”, which received funding from the European Community H2020 Programme, grant agreement no. 731103.
+
+### License
+This is free software, published under the General Public License v3.0.
