@@ -18,7 +18,7 @@ The following steps have to be completed to create a simple graphical simulator:
 9. Build application and link with libraries.
 10. Run the simulator from the terminal.
 
-Following the steps above should result in 3 new files: _main.cpp_, _MySimulationManager.h_ and _MySimulationManager.cpp_. The exemplary contents of these files are attached below. The simulated scenario is a ball bouncing on a flat surface. To learn more go to [Defining a simulation scenario](http://)
+Following the steps above should result in 3 new files: _main.cpp_, _MySimulationManager.h_ and _MySimulationManager.cpp_. The exemplary contents of these files are attached below. The simulated scenario is a ball bouncing on a flat surface (to learn more go to ["Defining a simulation scenario"](https://github.com/patrykcieslak/stonefish/wiki/Defining-a-simulation-scenario)).
 
 _main.cpp_:
 ```
