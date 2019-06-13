@@ -43,3 +43,6 @@ The following steps are needed to generate and open the documentation of the lib
 1. Go to "stonefish" directory.
 2. `doxygen doxygen`
 3. Open "docs/html/index.html".
+
+### Project files
+As stated above the library is prepared for building using the _cmake_ tool, however, the author also provides project files for commonly used IDE: Xcode (Mac) and CodeLite (Linux), located at the top level of the repository. These project files include configuration for building the test applications.
