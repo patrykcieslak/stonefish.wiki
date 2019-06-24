@@ -38,7 +38,7 @@ _Stonefish_ library is prepared to be used as a general robot simulator, which i
 sf::Jet* jet = new sf::Jet(sf::Vector3(0.0,1.0,1.0), sf::Vector3(1.0,0.0,0.0), sf::Scalar(0.1), sf::Scalar(1.0));
 getOcean()->AddVelocityField(jet);
 ```
-The type of physics simulation does not only depend on the environment itself but also on the choice made for every dynamical body. While creating these bodies, as standalone or as links of a robot, a flag of type `sf::BodyPhysicsType` has to be set. The following options are possible, with their corresponding meaning:
+The type of physics simulation does not only depend on the environment itself but also on the choice made for every dynamic body. While creating these bodies, as standalone or as links of a robot, a flag of type `sf::BodyPhysicsType` has to be set. The following options are possible, with their corresponding meaning:
 
 - `SURFACE_BODY` - no aerodynamic or hydrodynamic forces computed
 - `FLOATING_BODY` - buoyancy and hydrodynamic drag is computed, no added mass effect
@@ -48,7 +48,7 @@ The type of physics simulation does not only depend on the environment itself bu
 Apart from the physics simulation, the environment setup also concerns the rendering part, which is important for realistic simulation of virtual cameras. In case of the ocean, method `getOcean()->SetupWaterProperties(...)` can be used to define the type of water simulated and its turbidity. While for the atmosphere, method `getAtmosphere()->SetupSunPosition(...)` lets the user setup the position of the Sun in the sky, by providing direct azimuth/elevation data or geographical coordinates with time.
 
 ### Building the environment
-The environment can be built of static and dynamic objects. Static objects are fixed to the global frame. They should be used whenever possible as they are much less computationally expensive in terms of collisions. Moreover, only in case of static objects concave collision geometry is supported directly. Dynamic objects are rigid bodies which are not fixed to any frame, i.e., they can freely move and be moved. Their collision geometry is always approximated with a convex hull. However, using the `class Compound` allows for creating a rigid body which is a combination of other rigid bodies and thus a concave sum of meshes can be actually created. 
+The environment can be built of static and dynamic objects. Static objects are fixed to the global frame. They should be used whenever possible as they are much less computationally expensive in terms of collisions. Moreover, only in case of static objects concave collision geometry is supported directly. Dynamic objects are rigid bodies which are not fixed to any frame, i.e., they can freely move and be moved. Their collision geometry is always approximated with a convex hull. However, using the `class Compound` allows for creating a rigid body which is a combination of other rigid bodies and thus a concave sum of meshes can be actually created. All about creating dynamic bodies can be found [here](https://github.com/patrykcieslak/stonefish/wiki/Dynamic-bodies).
 
 The following code is an example of defining an environment and adding it to the simulation scenario. The example assumes that a physical material called "Rock" and a graphical look called "seabed" were defined.
 ```
