@@ -1,0 +1,1 @@
+![Stonefish logo](https://github.com/patrykcieslak/stonefish/blob/master/Library/shaders/logo_color_64_normal.png) 
