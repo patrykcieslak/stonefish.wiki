@@ -25,4 +25,4 @@ There are a couple of useful structures connected with the rendering pipeline, d
 
 - `sf::RenderSettings` - holds all of the settings defining the resolution of the main simulation window and rendering quality
 - `sf::HelperSettings` - holds flags that indicate if a particular debugging information is displayed in the main simulation window
-- `sf::Color` - used to define reflectance of materials and colour of lights, by providing RGB values, HSV values or black body temperature
+- `sf::Color` - used to define reflectance of materials and colour of lights, by providing RGB values, HSV values or blackbody temperature
