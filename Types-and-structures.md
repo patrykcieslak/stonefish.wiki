@@ -1,4 +1,4 @@
-### Mathematical types
+### Mathematical types (physics)
 Throughout the simulation library the same basic types are being used, defined in "_StonefishCommon.h_" file:
 
 - `sf::Scalar` - a single floating-point value
