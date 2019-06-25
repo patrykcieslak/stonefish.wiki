@@ -1,4 +1,4 @@
-# Stonefish
+# _Stonefish_ 
 ### An advanced simulation tool developed for marine robotics.
 
 Stonefish is a C++ library which wraps around Bullet Physics library to deliver intuitive simulation of marine robots in realistic scenarios. It is directed towards researchers in the field of marine robotics but can as well be used as a general robot simulator.
