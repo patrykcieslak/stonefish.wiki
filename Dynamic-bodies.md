@@ -1,5 +1,5 @@
 ### Common properties
-Dynamic bodies are bodies which are not fixed to the global frame (subclasses of `class SolidEntity`). These kind of bodies are affected by different forces, depending on the type of environment and the type of body physics simulation required. Dynamic bodies can be created standalone or used as links of a robot. 
+Dynamic bodies are bodies which are not fixed to the global frame (subclasses of `class SolidEntity`). These kind of bodies are affected by different forces, depending on the type of environment and the type of body physics simulation selected. Dynamic bodies can be created standalone or used as links of a robot. 
 
 An important feature of the body creation process is that its mechanical properties are computed based on provided geometry: mass, moments of inertia, volume, location of the centre of gravity (CG) and location of the centre of buoyancy (CB). It is possible to override some of the properties by using following methods of the `class SolidEntity`:
 
@@ -22,11 +22,11 @@ sf::Polyhedron* poly = new sf::Polyhedron("Poly", "geometry_file_name.obj", sf::
 ```
 
 ### Compound bodies
-Sometimes it is useful to define a rigid body which is a combination of other rigid bodies, e.g., when creating a base of a mobile robot. It is especially useful if the rigid body is concave and this aspect has to be simulated correctly. Creating a compound body is possible by using `class Compound`. 
+Sometimes it is useful to define a rigid body as a combination of multiple rigid bodies, e.g., when creating a base of a mobile robot. It is also a way of creating a concave mesh which will respond to collisions correctly. In the _Stonefish_ library such body can be defined using `class Compound`. User can define a rigid body composed of external and internal parts, which influences the performed physics computations, e.g., drag forces are only computed for external parts. 
 
 Example:
 ```
-//Define components of the compound
+//Define components of the compound body
 sf::Cylinder* cylinder1 = new sf::Cylinder("Cylinder1", 0.4, 0.5, sf::I4(), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SUBMERGED_BODY, grey);
 sf::Cylinder* cylinder2 = new sf::Cylinder("Cylinder2", 0.3, 1.0, sf::I4(), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SUBMERGED_BODY, grey);
 sf::Cylinder* cylinder3 = new sf::Cylinder("Cylinder3", 0.1, 0.3, sf::I4(), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SUBMERGED_BODY, grey);
