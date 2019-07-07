@@ -7,7 +7,7 @@ Stonefish includes advanced hydrodynamics computation based on actual geometry o
 
 Stonefish can be used to create standalone applications or combined with a ROS package stonefish_ros which implements simulator templates and facilitates easy integration with ROS architecture.
 
-### Credits
+### Citation
 This software was written and is continuously developed by Patryk Cieślak. Small parts of the software based on code developed by other authors are marked clearly as such.
 
 If you find this software useful in your research, please cite:
