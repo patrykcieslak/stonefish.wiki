@@ -6,6 +6,8 @@ An important feature of the body creation process is that its mechanical propert
 - `void ScalePhysicalPropertiesToArbitraryMass(Scalar mass)` - changes mass and scales moments of inertia accordingly
 - `void SetArbitraryPhysicalProperties(Scalar mass, const Vector3& inertia, const Transform& CG)` - changes mass, moments of inertia and CG location to arbitrary values
 
+The following diagram presents the coordinate frames defined for each of the dynamic bodies. The location of the frames is not realistic but only for illustration purposes. The shape of each body is described by: a graphical mesh (black), a mesh used for physics computations (green) and an approximation of the body geometry (dashed blue). There are 3 frames associated with these meshes: _frame G_, _frame C_ and _frame H_ respectively. The origin of the body is defined by _frame O_, which is used as a handle, to position the body in the _world frame W_.
+
 [[images/frames.svg]]
 
 ### Parametric solids
@@ -17,7 +19,7 @@ The simplest rigid bodies that can be created are parametric solids, which inclu
 - `Torus` - a torus parametrised with its major and minor radius, aligned with the Y axis
 - `Wing` - a solid based on an extruded NACA profile (4-digit system), aligned with Y axis 
 
-### Model loaded from a geometry file
+### Models loaded from geometry files
 Another way of creating a rigid body is by loading its geometry from a Wavefront OBJ file or an STL file (only text files supported), which is possible by using `class Polyhedron`. The user can provide different geometry for rendering and physics computation, to deliver pleausible visualisation and efficient simulation at the same time. It should be noticed that the collision geometry is always a convex hull around the physical geometry. Assuming that a physical material called "Steel" and a graphical look called "grey" where defined before, a rigid body based on a geometry file can be created writing:
 ```
 sf::Polyhedron* poly = new sf::Polyhedron("Poly", "geometry_file_name.obj", sf::Scalar(1), sf::I4(), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SUBMERGED_BODY, grey, false);
