@@ -6,6 +6,8 @@ An important feature of the body creation process is that its mechanical propert
 - `void ScalePhysicalPropertiesToArbitraryMass(Scalar mass)` - changes mass and scales moments of inertia accordingly
 - `void SetArbitraryPhysicalProperties(Scalar mass, const Vector3& inertia, const Transform& CG)` - changes mass, moments of inertia and CG location to arbitrary values
 
+[[images/frames.svg]]
+
 ### Parametric solids
 The simplest rigid bodies that can be created are parametric solids, which include: box, sphere, cylinder, torus and wing. The physical geometry of parametric solids is the same as the graphical mesh. Besides the wing body, the collisions of parametric solids are computed analytically, with simple formulas, which makes them very efficient to use. 
 
