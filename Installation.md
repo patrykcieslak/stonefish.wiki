@@ -24,8 +24,6 @@ _SDL2_ (libsdl2-dev, may need the following fix!)
   4. Remove space after "-lSDL2".
   5. Save file.
 
-_Eigen3_ (libeigen3-dev, version >= 3.3.0)
-
 ### Building
 The following steps are needed to build the library.
 
