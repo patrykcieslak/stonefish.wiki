@@ -20,9 +20,9 @@ The simplest rigid bodies that can be created are parametric solids, which inclu
 - `Wing` - a solid based on an extruded NACA profile (4-digit system), aligned with Y axis 
 
 ### Models loaded from geometry files
-Another way of creating a rigid body is by loading its geometry from a Wavefront OBJ file or an STL file (only text files supported), which is possible by using `class Polyhedron`. The user can provide different geometry for rendering and physics computation, to deliver pleausible visualisation and efficient simulation at the same time. It should be noticed that the collision geometry is always a convex hull around the physical geometry. Assuming that a physical material called "Steel" and a graphical look called "grey" where defined before, a rigid body based on a geometry file can be created writing:
+Another way of creating a rigid body is by loading its geometry from a Wavefront OBJ file or an STL file (only text files supported), which is possible by using `class Polyhedron`. The user can provide different geometry for rendering and physics computation, to deliver plausible visualisation and efficient simulation at the same time. It should be noticed that the collision geometry is always a convex hull around the physical geometry. Assuming that a physical material called "Steel" and a graphical look called "grey" where defined before, a rigid body based on a geometry file can be created writing:
 ```
-sf::Polyhedron* poly = new sf::Polyhedron("Poly", "geometry_file_name.obj", sf::Scalar(1), sf::I4(), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SUBMERGED_BODY, grey, false);
+sf::Polyhedron* poly = new sf::Polyhedron("Poly", "geometry_file_name.obj", sf::Scalar(1), sf::I4(), "Steel", sf::BodyPhysicsType::SUBMERGED_BODY, "grey");
 ```
 
 ### Compound bodies
@@ -31,9 +31,9 @@ Sometimes it is useful to define a rigid body as a combination of multiple rigid
 Example:
 ```
 //Define components of the compound body
-sf::Cylinder* cylinder1 = new sf::Cylinder("Cylinder1", 0.4, 0.5, sf::I4(), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SUBMERGED_BODY, grey);
-sf::Cylinder* cylinder2 = new sf::Cylinder("Cylinder2", 0.3, 1.0, sf::I4(), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SUBMERGED_BODY, grey);
-sf::Cylinder* cylinder3 = new sf::Cylinder("Cylinder3", 0.1, 0.3, sf::I4(), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SUBMERGED_BODY, grey);
+sf::Cylinder* cylinder1 = new sf::Cylinder("Cylinder1", 0.4, 0.5, sf::I4(), "Steel", sf::BodyPhysicsType::SUBMERGED_BODY, "grey");
+sf::Cylinder* cylinder2 = new sf::Cylinder("Cylinder2", 0.3, 1.0, sf::I4(), "Steel", sf::BodyPhysicsType::SUBMERGED_BODY, "grey");
+sf::Cylinder* cylinder3 = new sf::Cylinder("Cylinder3", 0.1, 0.3, sf::I4(), "Steel", sf::BodyPhysicsType::SUBMERGED_BODY, "grey");
 
 //Build compound body
 sf::Compound* comp = new sf::Compound("Compound", cylinder1, sf::I4(), sf::BodyPhysicsType::SUBMERGED_BODY);
