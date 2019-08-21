@@ -8,17 +8,17 @@ Throughout the simulation library the same basic types are being used, defined i
 - `sf::Transform` - a linear transformation matrix (dimension 4 by 4)
 - `sf::VectorX` - an X-dimensional vector of floating-point values
 - `sf::MatrixX` - an X-dimensional square matrix
-- `sf::MatrixXEigen` - a matrix of an arbitrary size (may be non-square, Eigen library)
-- `sf::Matrix3Eigen` - a 3 by 3 matrix (Eigen library)
-- `sf::Matrix4Eigen` - a 4 by 4 matrix (Eigen library)
-- `sf::Matrix6Eigen` - a 6 by 6 matrix (Eigen library).
 
 All of these types use double precision floating-point numbers as standard (`BT_USE_DOUBLE_PRECISION` flag is set).
 
 Some utility definitions are provided to shorten the code:
 - `sf::IQ()` - creates an identity quaternion
 - `sf::I3()` - creates an identity matrix of size 3 by 3
-- `sf::I4()` - creates an identity matrix of size 4 by 4.
+- `sf::I4()` - creates an identity matrix of size 4 by 4 (identity transformation)
+- `sf::V0()` - creates a zero length 3D vector
+- `sf::VX()` - creates a 3D versor parallel to the X axis
+- `sf::VY()` - creates a 3D versor parallel to the Y axis
+- `sf::VZ()` - creates a 3D versor parallel to the Z axis.
 
 ### Useful structures (graphics)
 There are a couple of useful structures connected with the rendering pipeline, defined in "_graphics/OpenGLDataStructs.h_" file. Contrary to the physical simulation types, these structures are using single precision floating-point numbers of `GLfloat` type. This property results from the construction of the GPU.
