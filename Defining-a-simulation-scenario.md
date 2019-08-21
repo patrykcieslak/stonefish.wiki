@@ -17,20 +17,20 @@ There are two kinds of materials that can be defined: physical and graphical. Ph
 
 Use the following code to define physical materials:
 ```
-getMaterialManager()->CreateMaterial("Aluminium", sf::Scalar(2791), sf::Scalar(0.7));
-getMaterialManager()->CreateMaterial("Steel", sf::Scalar(7891), sf::Scalar(0.9));
+CreateMaterial("Aluminium", sf::Scalar(2791), sf::Scalar(0.7));
+CreateMaterial("Steel", sf::Scalar(7891), sf::Scalar(0.9));
 ```
 
 The above definition of materials requires the following definition of friction interaction:
 ```
-getMaterialManager()->SetMaterialsInteraction("Aluminium", "Aluminium", sf::Scalar(0.7), sf::Scalar(0.4));
-getMaterialManager()->SetMaterialsInteraction("Steel", "Steel", sf::Scalar(0.4), sf::Scalar(0.1));
-getMaterialManager()->SetMaterialsInteraction("Aluminium", "Steel", sf::Scalar(0.8), sf::Scalar(0.5));
+SetMaterialsInteraction("Aluminium", "Aluminium", sf::Scalar(0.7), sf::Scalar(0.4));
+SetMaterialsInteraction("Steel", "Steel", sf::Scalar(0.4), sf::Scalar(0.1));
+SetMaterialsInteraction("Aluminium", "Steel", sf::Scalar(0.8), sf::Scalar(0.5));
 ```
 
 Use the following code to define a graphical material:
 
-`int red = CreateLook(sf::Color::RGB(1.f,0.f,0.f), 0.1f, 0.0f, 0.f, "texture.png");`
+`CreateLook("red", sf::Color::RGB(1.f,0.f,0.f), 0.1f, 0.0f, 0.f, "texture.png");`
 
 ### Defining the environment type (medium)
 _Stonefish_ library is prepared to be used as a general robot simulator, which implements crucial elements for marine robotics. The standard simulation medium is air, which can be used for the ground and flying robots (copters). If the user is interested in simulating marine robots, a virtual ocean has to be enabled using a method `void EnableOcean(sf::Scalar waves, sf::Fluid f)`, where the first argument defines if geometrical waves should be simulated and what is the ocean state, while the second argument is the definition of liquid filling the ocean. If no arguments are passed to the method, an ocean filled with water, without physical waves, is enabled. Moreover, there is an option of defining different fluid velocity fields in the ocean (currents) as well as in the atmosphere (wind). As an example, a jet velocity field in the ocean is defined as follows:
@@ -52,11 +52,11 @@ The environment can be built of static and dynamic objects. Static objects are f
 
 The following code is an example of defining an environment and adding it to the simulation scenario. The example assumes that a physical material called "Rock" and a graphical look called "seabed" were defined.
 ```
-sf::Plane* plane = new sf::Plane("Bottom", sf::Scalar(10000.0), getMaterialManager()->getMaterial("Rock"), seabed);
+sf::Plane* plane = new sf::Plane("Bottom", sf::Scalar(10000.0), "Rock", "seabed");
 AddStaticEntity(plane, sf::Transform(sf::IQ(), sf::Vector3(0.0,0.0,5.0)));
-sf::Obstacle* box = new sf::Obstacle("Box", sf::Vector3(1.0,1.0,1.0), getMaterialManager()->getMaterial("Rock"), seabed);
+sf::Obstacle* box = new sf::Obstacle("Box", sf::Vector3(1.0,1.0,1.0), "Rock", "seabed");
 AddStaticEntity(box, sf::Transform(sf::IQ(), sf::Vector3(0.0,0.0,4.5)));
-sf::Cylinder* cylinder = new sf::Cylinder("Cylinder", sf::Scalar(0.5), sf::Scalar(2.0), sf::Transform::getIdentity(), getMaterialManager()->getMaterial("Rock"), sf::BodyPhysicsType::SUBMERGED_BODY, seabed);
+sf::Cylinder* cylinder = new sf::Cylinder("Cylinder", sf::Scalar(0.5), sf::Scalar(2.0), sf::Transform::getIdentity(), "Rock", sf::BodyPhysicsType::SUBMERGED_BODY, "seabed");
 AddSolidEntity(cylinder, sf::Transform(sf::IQ(), sf::Vector3(0.0,0.0,2.0)));
 ```
 
@@ -72,9 +72,9 @@ The following steps have to be completed in order to build a robot using the _St
 An example code is attached below, which presents how a simple robot can be built. In the code it is assumed that a physical material called "Steel" and a graphical look called "green" were defined.
 ```
 //Defining links
-sf::Sphere* base = new sf::Sphere("Base", sf::Scalar(0.2), sf::I4(), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SURFACE_BODY, green);
-sf::Box* link1 = new sf::Box("Link1", sf::Vector3(0.1,0.02,0.5), sf::Transform(sf::Quaternion(M_PI_2,0,0), sf::Vector3(0.0,0.0,-0.2)), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SURFACE_BODY, green);
-sf::Box* link2 = new sf::Box("Link2", sf::Vector3(0.1,0.02,0.5), sf::Transform(sf::Quaternion(M_PI_2,0,0), sf::Vector3(0.0,0.0,-0.2)), getMaterialManager()->getMaterial("Steel"), sf::BodyPhysicsType::SURFACE_BODY, green);
+sf::Sphere* base = new sf::Sphere("Base", sf::Scalar(0.2), sf::I4(), "Steel", sf::BodyPhysicsType::SURFACE_BODY, "green");
+sf::Box* link1 = new sf::Box("Link1", sf::Vector3(0.1,0.02,0.5), sf::Transform(sf::Quaternion(M_PI_2,0,0), sf::Vector3(0.0,0.0,-0.2)), "Steel", sf::BodyPhysicsType::SURFACE_BODY, "green");
+sf::Box* link2 = new sf::Box("Link2", sf::Vector3(0.1,0.02,0.5), sf::Transform(sf::Quaternion(M_PI_2,0,0), sf::Vector3(0.0,0.0,-0.2)), "Steel", sf::BodyPhysicsType::SURFACE_BODY, "green");
 
 std::vector<sf::SolidEntity*> links;
 links.push_back(link1);
