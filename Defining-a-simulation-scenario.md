@@ -15,9 +15,9 @@ To learn about the syntax and contents of a properly defined description file go
 ### Defining simulation scenario in code
 The simulation scenario is composed of definitions of (the following order should be used during implementation):
 1. [Physical and graphical materials](https://github.com/patrykcieslak/stonefish/wiki/Defining-a-simulation-scenario#defining-materials)
-2. Environment type (ocean, ground)
-3. Environment geometry (static and dynamic)
-4. Robots:
+2. [Environment type](https://github.com/patrykcieslak/stonefish/wiki/Defining-a-simulation-scenario#defining-the-environment-type-medium) (ocean, ground)
+3. [Environment geometry](https://github.com/patrykcieslak/stonefish/wiki/Defining-a-simulation-scenario#building-the-environment) (static and dynamic)
+4. [Robots](https://github.com/patrykcieslak/stonefish/wiki/Defining-a-simulation-scenario#building-a-robot):
     - Links
     - Joints
     - Sensors
