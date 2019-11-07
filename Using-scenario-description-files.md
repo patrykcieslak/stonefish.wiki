@@ -38,6 +38,88 @@ When the obligatory elements are defined, the description should be filled with 
 ### Defining static bodies
 Elements of the environment, like terrain, structures, fixed obstacles, can be considered static bodies and should be defined as such, to improve performance of the simulation. Apart from the efficiency side, the geometry used for the static bodies can be arbitrary, i.e., does not have to be convex to achieve correct collisions.
 
+A static body is defined using `<static name="body_name" type="body_type"> ... </static>`. The name of the body should be unique in the simulation scenario. The body type has to be equal to one of the types specified below and it determines how the body will be created, i.e., what tags will have to be included in the description.
+Some of the tags are common for all types of bodies like their location and orientation in the world (NED) frame which is fixed for a static body by definition.
+
+1. Plane `type="plane"`
+
+An infinite plane.
+```
+<static name="plane_name" type="plane">
+    <material name="material_name"/>
+    <look name="look_name"/>
+    <world_transform rpy="roll pitch yaw" xyz="x y z"/>
+</static>
+```
+
+2. Sphere `type="sphere"`
+
+A sphere (ball) with a specified radius.
+```
+<static name="sphere_name" type"sphere">
+    <dimensions radius="radius"/>
+    <material name="material_name"/>
+    <look name="look_name"/>
+    <world_transform rpy="roll pitch yaw" xyz="x y z"/>
+</static>
+```
+
+3. Cylinder `type="cylinder"` 
+
+A cylinder with a specified radius and height, with its axis aligned with the local Z axis. 
+```
+<static name="cylinder_name" type"cylinder">
+    <dimensions radius="radius" height="height"/>
+    <material name="material_name"/>
+    <look name="look_name"/>
+    <world_transform rpy="roll pitch yaw" xyz="x y z"/>
+</static>
+```
+
+4. Box `type="box"`
+
+A box with specified width, height and length.
+```
+<static name="box_name" type="box">
+    <dimensions xyz="width length height"/>
+    <material name="material_name"/>
+    <look name="look_name"/>
+    <world_transform rpy="roll pitch yaw" xyz="x y z"/>
+</static>
+```
+
+5. Mesh `type="model"`
+
+An arbitrary mesh made of triangles. The geometry can be specified separately for the physics computation and the rendering. If only physical geometry is specified it is also used for rendering. The geometry can be loaded from STL or OBJ files (ASCII format).
+```
+<static name="mesh_name" type="model">
+    <physical>
+        <mesh filename="path_to_mesh_file1" scale="geometry_scaling"/>
+        <origin rpy="roll pitch yaw" xyz="x y z"/> 
+    </physical>
+    <visual> <!-- optional -->
+        <mesh filename="path_to_mesh_file2" scale="geometry_scaling"/>
+        <origin rpy="roll pitch yaw" xyz="x y z"/>
+    </visual>
+    <material name="material_name"/>
+    <look name="look_name"/>
+    <world_transform rpy="roll pitch yaw" xyz="x y z"/>
+</static>
+```
+
+6. Terrain `type="terrain"`
+
+A heightfield terrain built based on a bitmap.
+```
+<static name="box_name" type="box">
+    <height_map filename="path_to_height_map"/>
+    <dimensions scalex="meters_per_px_in_x" scaley="meters_per_px_in_y" height="maximum_height"/>
+    <material name="material_name"/>
+    <look name="look_name"/>
+    <world_transform rpy="roll pitch yaw" xyz="x y z"/>
+</static>
+```
+
 ### Defining dynamic bodies
 All bodies that should move and do not constitute a multi-body system have to be defined as dynamic bodies. For these type of bodies a convex hull is built for collision computation. Therefore, to achieve correct collisions for a non-convex body, it is necessary to compose a it from multiple convex bodies, using the _compound_ body type.
 
