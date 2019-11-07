@@ -17,6 +17,8 @@ _Bullet Physics_ (version 2.88, from source)
 
 _OpenGL Mathematics_ (libglm-dev, version >= 0.9.9.0)
 
+_GLEW_ (libglew-dev)
+
 _SDL2_ (libsdl2-dev, may need the following fix!)
   1. Install SDL2 library from the official repository.
   2. `cd /usr/lib/x86_64-linux-gnu/cmake/SDL2/`
