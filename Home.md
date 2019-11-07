@@ -16,10 +16,11 @@ If you find this software useful in your research, please cite:
 ```
 @inproceedings{stonefish,
    author = {Cie{\'s}lak, Patryk},
-   booktitle = {Proceedings of MTS/IEEE OCEANS 2019},
+   booktitle = {OCEANS 2019 - Marseille},
    title = {{Stonefish: An Advanced Open-Source Simulation Tool Designed for Marine Robotics, With a ROS Interface}},
    month = jun,
-   year = {2019}}
+   year = {2019},
+   doi={10.1109/OCEANSE.2019.8867434}}
 ```
 
 ### Funding
