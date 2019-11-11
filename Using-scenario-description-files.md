@@ -108,7 +108,12 @@ Tags specific for each available body type are the following:
 <dimensions radius="1.0"/>    
 <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 ```
-2. Cylinder `type="cylinder"`
+
+2. Cylinder `type="cylinder"` - a cylinder with a specified radius and height, with its axis aligned with the local Z axis:  
+```
+<dimensions radius="1.0" height="2.0"/>
+<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+```
 
 3. Box `type="box"` - a box with specified width, height and length:  
 ```
@@ -116,9 +121,34 @@ Tags specific for each available body type are the following:
 <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 ```
 
-4. Torus `type="torus"`
+4. Torus `type="torus"` - a torus with a specified major and minor radius:
+```
+<dimensions major_radius="1.0" minor_radius="0.1"/>
+<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+```
 
-5. Mesh `type="model"`
+5. Mesh `type="model"` - an arbitrary mesh made of triangles. The geometry can be specified separately for the physics computation and the rendering. If only physical geometry is specified it is also used for rendering. The geometry can be loaded from STL or OBJ files (ASCII format). The origin tag is used to apply local transformation to the geometry, i.e., transformation in the frame defined by the 3D software used to save the geometry.
+```
+<physical>
+    <mesh filename="pipe_phy.obj" scale="1.0"/>
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/> 
+</physical>
+<visual> <!-- optional -->
+    <mesh filename="pipe_gra.obj" scale="1.0"/>
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+</visual>
+```
+
+_Following the above instructions, an exemplary dynamic torus can be defined as:_
+```
+<dynamic name="Torus1" type="torus" physics="submerged" buoyant="true">   
+    <dimensions major_radius="1.0" minor_radius="0.2"/>
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+    <material name="Aluminium"/>
+    <look name="yellow"/>
+    <world_transform rpy="0.0 0.0 0.0" xyz="0.0 0.0 2.0"/>
+</dynamic>
+```
 
 #### Compound bodies
 A special type of body, called _compound_, can be created, to allow for intuitive construction of a group of rigidly connected elements and/or enable correct collision with non-convex geometry. 
