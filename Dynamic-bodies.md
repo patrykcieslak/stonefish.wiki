@@ -8,7 +8,7 @@ An important feature of the body creation process is that its mechanical propert
 
 The following diagram presents the coordinate frames defined for each of the dynamic bodies. The location of the frames is not realistic but only for illustration purposes. The shape of each body is described by: a graphical mesh (black), a mesh used for physics computations (green) and an approximation of the body geometry (dashed blue). There are 3 frames associated with these meshes: _frame G_, _frame C_ and _frame H_ respectively. The origin of the body is defined by _frame O_, which is used as a handle, to position the body in the _world frame W_.
 
-[[images/frames.svg]]
+![Drawing presenting coordinate frames used in the simulator.](images/frames.svg)
 
 ### Parametric solids
 The simplest rigid bodies that can be created are parametric solids, which include: box, sphere, cylinder, torus and wing. The physical geometry of parametric solids is the same as the graphical mesh. Besides the wing body, the collisions of parametric solids are computed analytically, with simple formulas, which makes them very efficient to use. 
