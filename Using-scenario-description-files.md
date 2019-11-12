@@ -151,8 +151,26 @@ _Following the above instructions, an exemplary dynamic torus can be defined as:
 ```
 
 #### Compound bodies
-A special type of body, called _compound_, can be created, to allow for intuitive construction of a group of rigidly connected elements and/or enable correct collision with non-convex geometry. 
-
+A special type of body, called _compound_, can be created, to allow for intuitive construction of a group of rigidly connected elements and/or enable correct collision with non-convex geometry. A compound body is composed of external and internal parts, with at least one obligatory external part. The general structure of a compound body definition is following:
+```
+<dynamic name="[1]" type="[2]" physics="[3]" buoyant="[4]">
+    <external_part name="[1.1]" type="[1.2]" physics="[1.3]" buoyant="[1.4]">
+        [definitions specific for the type of part selected]
+        <material name="[1.5]"/>
+        <look name="[1.6]"/>
+        <compound_transform rpy="[1.7]" xyz="[1.8]"/>
+    </external_part>
+    ...
+    <internal_part name="[2.1]" type="[2.2]" physics="[2.3]" buoyant="[2.4]">
+        [definitions specific for the type of part selected]
+        <material name="[2.5]"/>
+        <look name="[2.6]"/>
+        <compound_transform rpy="[2.7]" xyz="[2.8]"/>
+    <internal_part/>
+    <world_transform rpy="[5]" xyz="[6]"/>
+</dynamic>
+```
+It can be noticed that the definition of each compound body part, internal or external, is the same as the definition of a single dynamic body, i.e., each part can be one of the five types of dynamic bodies defined above. There are two differences though: instead of the _world transform_ we have a _compound transform_ [1.7-1.8, 2.7-2.8], which positions the part in the origin frame of the compound body, and the physics computed for the parts change depending if they are defined as internal or external, e.g., fluid damping forces do not act on internal parts. The _world transform_ of the whole body is defined outside the definition of the parts [5-6]. There is no definition of material or look for the whole body because these properties can change for each part.
 
 ### Robots
 All multi-body systems, with rigid-bodies connected by joints, are considered robots. This does not necessary mean actual robots but for example a panel with rotating valves. Robots are built from links, joints, sensors and actuators.
