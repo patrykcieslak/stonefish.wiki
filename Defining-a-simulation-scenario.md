@@ -10,7 +10,7 @@ Loading the scenario from a file, by using the parser, can be achieved through t
 sf::ScenarioParser parser(this);
 parser.Parse("scenario_file_path.scn");
 ```
-To learn about the syntax and contents of a properly defined description file go [here](https://github.com/patrykcieslak/stonefish/wiki/Using-scenario-description-files).
+To learn about the syntax and contents of a properly defined description file go [here](https://github.com/patrykcieslak/stonefish/wiki/Scenario-description-syntax).
 
 ### Defining simulation scenario in code
 The simulation scenario is composed of definitions of (the following order should be used during implementation):
